@@ -104,6 +104,7 @@ const clipObserver = new IntersectionObserver((entries) => {
     if (entry.isIntersecting) nearby.add(entry.target);
     else nearby.delete(entry.target);
   }
+  clipsToggle.classList.toggle("away", nearby.size === 0);
   updateClips();
 }, { rootMargin: "20% 0px" });
 

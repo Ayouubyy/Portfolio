@@ -232,13 +232,15 @@ main section {
   left: var(--gutter);
   bottom: clamp(1rem, 3vw, 2.5rem);
   z-index: 1;
+  text-shadow: 0 2px 24px rgb(13 13 16 / 0.5);
 }
 
+/* Darkens only the corner under the text, so the rest of the clip stays clear. */
 .over::after {
   content: "";
   position: absolute;
-  inset: 25% 0 0;
-  background: linear-gradient(to top, rgb(13 13 16 / 0.88), rgb(13 13 16 / 0.6) 40%, transparent);
+  inset: 0;
+  background: radial-gradient(ellipse 90% 110% at 0% 100%, rgb(13 13 16 / 0.9), rgb(13 13 16 / 0.55) 50%, transparent);
   pointer-events: none;
 }
 
@@ -393,6 +395,13 @@ button:hover {
   z-index: 2;
   display: block;
   margin: 1.5rem var(--gutter) 0 auto;
+  transition: border-color 150ms ease, color 150ms ease, opacity 150ms ease, visibility 150ms;
+}
+
+/* Out of the way while no clip is near the screen. */
+.clips-toggle.away {
+  visibility: hidden;
+  opacity: 0;
 }
 
 [hidden] {
@@ -411,6 +420,16 @@ button:hover {
   .over-text {
     position: static;
     padding: 1.25rem var(--gutter) 1.5rem;
+  }
+
+  /* Heading first, like every other part. */
+  .clip.over {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .clip .over-text {
+    padding-top: 0;
   }
 
   .row.wide-left,
