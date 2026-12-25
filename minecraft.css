@@ -1,0 +1,501 @@
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --bg: #0d0d10;
+  --text: #f5f2ec;
+  --soft: #d0ccc3;
+  --muted: #a8a49c;
+  --rule: #34333a;
+  --accent: #f79a5e; /* the ship's sails */
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --gap: 0.5rem;
+  color-scheme: dark;
+  scrollbar-color: #4a4852 var(--bg);
+}
+
+html, body {
+  background: var(--bg);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font: 1rem/1.5 "Schibsted Grotesk", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, p, dl, dd, fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+img, video {
+  display: block;
+}
+
+img, video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+h1, h2 {
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 6vw, 6rem);
+}
+
+h2 {
+  font-size: clamp(2.5rem, 5.5vw, 5rem);
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: var(--bg);
+  background: var(--accent);
+}
+
+/* Opening film. The script adds .scrubs, which gives the scroll its length. */
+
+.film {
+  --p: 0;
+}
+
+.film.scrubs {
+  height: 420svh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  min-height: 30rem;
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+}
+
+.screen img,
+.screen video {
+  position: absolute;
+  inset: 0;
+  /* Starts left of centre to leave room for the title, centred by the first tunnel. */
+  object-position: calc(25% + min(var(--p) * 110%, 25%)) 50%;
+}
+
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(13 13 16 / 0.7), transparent 16%),
+    linear-gradient(to top, var(--bg), rgb(13 13 16 / 0.72) 14%, transparent 34%);
+}
+
+.topbar,
+.title,
+.index {
+  position: relative;
+  z-index: 1;
+  padding-inline: var(--gutter);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.875rem;
+  font-weight: 600;
+  text-shadow: 0 1px 12px rgb(13 13 16 / 0.6);
+}
+
+.topbar a {
+  padding-block: 0.625rem;
+  text-decoration: none;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.title {
+  max-width: 44rem;
+  margin-top: 9svh;
+  opacity: calc(1 - (var(--p) - 0.05) * 11);
+  text-shadow: 0 2px 28px rgb(13 13 16 / 0.45);
+}
+
+.title h1 {
+  max-width: 5em;
+}
+
+.title p {
+  max-width: 22rem;
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+}
+
+.index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1rem, 2.5vw, 2.5rem);
+  margin-top: auto;
+  padding-bottom: 1.25rem;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 600;
+}
+
+.index a {
+  padding-block: 0.625rem;
+  text-decoration: none;
+}
+
+/* Gallery */
+
+main section {
+  scroll-margin-top: -3rem;
+  padding-top: clamp(5rem, 11vw, 10rem);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  padding: 0 var(--gutter) clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.head p,
+.beside p,
+.over-text p {
+  max-width: 27rem;
+  font-size: 1.125rem;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+
+.clip video {
+  height: auto;
+  aspect-ratio: 1920 / 804;
+}
+
+.over {
+  position: relative;
+}
+
+.over-text {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(1rem, 3vw, 2.5rem);
+  z-index: 1;
+}
+
+.over::after {
+  content: "";
+  position: absolute;
+  inset: 25% 0 0;
+  background: linear-gradient(to top, rgb(13 13 16 / 0.88), rgb(13 13 16 / 0.6) 40%, transparent);
+  pointer-events: none;
+}
+
+.row {
+  display: grid;
+  gap: var(--gap);
+  margin-top: var(--gap);
+}
+
+.row > * {
+  min-width: 0;
+}
+
+.row.wide-left { grid-template-columns: 7fr 5fr; }
+.row.wide-right { grid-template-columns: 5fr 7fr; }
+.row.even { grid-template-columns: 1fr 1fr; }
+.row.cast { grid-template-columns: 1fr 2fr; }
+
+.wide-left, .wide-right { aspect-ratio: 3 / 1; }
+.even { aspect-ratio: 32 / 9; }
+.even.scope { aspect-ratio: 4.78 / 1; }
+.cast { aspect-ratio: 2.7 / 1; }
+.lineup { aspect-ratio: 32 / 9; }
+
+/* Aspect ratio on the row sets the height, so the pictures must not push it. */
+.row > img,
+.row > video {
+  min-height: 0;
+}
+
+.beside {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: end;
+  gap: var(--gutter);
+  padding-left: var(--gutter);
+}
+
+.beside.flip {
+  grid-template-columns: 2fr 1fr;
+  padding: 0 var(--gutter) 0 0;
+}
+
+.beside > div:not(.clip) {
+  padding-bottom: 2rem;
+}
+
+.beside p,
+.over-text p {
+  margin-top: 1rem;
+}
+
+/* Skies: the stage stays put while the script swaps the picture, a stretch of scroll for each. */
+
+.skies {
+  margin-top: var(--gap);
+}
+
+/* A block, not padding: a sticky stage only travels over its parent's content. */
+.skies.switches::after {
+  content: "";
+  display: block;
+  height: 130svh;
+}
+
+.sky-stage {
+  position: sticky;
+  top: 0;
+}
+
+.sky-view {
+  position: relative;
+  height: 100svh;
+}
+
+.sky-view img {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.sky-view .shown {
+  visibility: visible;
+}
+
+.sky-stage::after {
+  inset: 68% 0 0;
+}
+
+.sky-stage p {
+  max-width: none;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Contact */
+
+.contact {
+  padding: clamp(6rem, 13vw, 12rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+}
+
+.contact h2 {
+  max-width: 11em;
+}
+
+.pairs {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  align-items: baseline;
+  gap: 0.75rem 1rem;
+  margin-top: 2.5rem;
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+}
+
+.pairs dt {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.pairs dd {
+  overflow-wrap: anywhere;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+button:hover {
+  color: var(--accent);
+  border-color: currentColor;
+}
+
+.copy {
+  margin-left: 1rem;
+}
+
+/* Stays in reach while any clip can be on screen. */
+.clips-toggle {
+  position: sticky;
+  bottom: 1rem;
+  z-index: 2;
+  display: block;
+  margin: 1.5rem var(--gutter) 0 auto;
+}
+
+[hidden] {
+  display: none;
+}
+
+@media (max-width: 45rem) {
+  .clip.over video {
+    aspect-ratio: 4 / 3;
+  }
+
+  .over::after {
+    content: none;
+  }
+
+  .over-text {
+    position: static;
+    padding: 1.25rem var(--gutter) 1.5rem;
+  }
+
+  .row.wide-left,
+  .row.wide-right,
+  .row.even,
+  .row.even.scope {
+    grid-template-columns: 1fr;
+    aspect-ratio: auto;
+  }
+
+  .row > img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .row.cast {
+    grid-template-columns: 1fr;
+    aspect-ratio: auto;
+  }
+
+  .row > .lineup {
+    aspect-ratio: 2 / 1;
+  }
+
+  .sky-stage {
+    top: 12svh;
+  }
+
+  .sky-view {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-height: 64svh;
+    width: 100%;
+  }
+
+  .beside,
+  .beside.flip {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 0;
+  }
+
+  .beside > div:not(.clip) {
+    order: -1;
+    padding: 0 var(--gutter);
+  }
+}
+
+/* On upright phones and tablets the film sits beside its text, not behind it. */
+@media (max-width: 64rem) and (orientation: portrait) {
+  .title {
+    margin-top: 1rem;
+    opacity: 1;
+  }
+
+  .title p {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+  }
+
+  .screen {
+    position: relative;
+    flex: 1;
+    order: 1;
+    min-height: 0;
+    margin-top: 1.25rem;
+  }
+
+  .screen img,
+  .screen video {
+    object-position: 50% 50%;
+  }
+
+  .screen::after {
+    background: none;
+  }
+
+  .index {
+    order: 2;
+    margin-top: 0;
+    padding-block: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
